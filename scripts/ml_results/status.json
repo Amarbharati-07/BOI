@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "message": "Pipeline complete! Best: XGBoost (F1=0.8387, PR-AUC=0.886)",
+  "progress": 1.0,
+  "lastUpdated": "2026-06-11T06:09:19.267214",
+  "bestModel": "XGBoost",
+  "datasetRows": 9082,
+  "datasetFeatures": 3923
+}

@@ -1,0 +1,7 @@
+{
+  "trueNegative": 1799,
+  "falsePositive": 2,
+  "falseNegative": 3,
+  "truePositive": 13,
+  "modelName": "XGBoost"
+}

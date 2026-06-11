@@ -1,0 +1,15 @@
+{
+  "totalAccounts": 1817,
+  "highRiskCount": 14,
+  "mediumRiskCount": 4,
+  "lowRiskCount": 1799,
+  "bestModelF1": 0.8387,
+  "bestModelPrAuc": 0.886,
+  "bestModelName": "XGBoost",
+  "classImbalanceRatio": 111.12,
+  "totalFeatures": 3923,
+  "selectedFeatures": 150,
+  "muleAccountsInDataset": 81,
+  "normalAccountsInDataset": 9001,
+  "modelStatus": "completed"
+}

@@ -1,0 +1,2 @@
+- [ML environment constraints](ml-env-constraints.md) — LightGBM banned (no libgomp), XGBoost needs n_jobs=1 + hist tree method in this Nix sandbox.
+- [ML results file pattern](ml-results-file-pattern.md) — pipeline writes JSON to scripts/ml_results/; API reads at request time; no DB needed for ML serving.

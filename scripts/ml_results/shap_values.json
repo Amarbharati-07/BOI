@@ -1,0 +1,126 @@
+{
+  "topFeatures": [
+    {
+      "feature": "F3898",
+      "meanAbsShap": 1.693033,
+      "positiveImpact": 0.1653,
+      "negativeImpact": -1.5277
+    },
+    {
+      "feature": "F3908",
+      "meanAbsShap": 1.312733,
+      "positiveImpact": 0.2425,
+      "negativeImpact": -1.0702
+    },
+    {
+      "feature": "F3914",
+      "meanAbsShap": 0.95987,
+      "positiveImpact": 0.094,
+      "negativeImpact": -0.8659
+    },
+    {
+      "feature": "F3913",
+      "meanAbsShap": 0.403212,
+      "positiveImpact": 0.0155,
+      "negativeImpact": -0.3877
+    },
+    {
+      "feature": "F267",
+      "meanAbsShap": 0.368017,
+      "positiveImpact": 0.0115,
+      "negativeImpact": -0.3566
+    },
+    {
+      "feature": "F2486",
+      "meanAbsShap": 0.320234,
+      "positiveImpact": 0.0428,
+      "negativeImpact": -0.2774
+    },
+    {
+      "feature": "F1968",
+      "meanAbsShap": 0.303373,
+      "positiveImpact": 0.0221,
+      "negativeImpact": -0.2812
+    },
+    {
+      "feature": "F3502",
+      "meanAbsShap": 0.278642,
+      "positiveImpact": 0.0408,
+      "negativeImpact": -0.2378
+    },
+    {
+      "feature": "F270",
+      "meanAbsShap": 0.237687,
+      "positiveImpact": 0.0497,
+      "negativeImpact": -0.188
+    },
+    {
+      "feature": "F2032",
+      "meanAbsShap": 0.180912,
+      "positiveImpact": 0.0323,
+      "negativeImpact": -0.1487
+    },
+    {
+      "feature": "F160",
+      "meanAbsShap": 0.162955,
+      "positiveImpact": 0.0789,
+      "negativeImpact": -0.084
+    },
+    {
+      "feature": "F3534",
+      "meanAbsShap": 0.154367,
+      "positiveImpact": 0.0068,
+      "negativeImpact": -0.1476
+    },
+    {
+      "feature": "F844",
+      "meanAbsShap": 0.149347,
+      "positiveImpact": 0.0117,
+      "negativeImpact": -0.1377
+    },
+    {
+      "feature": "F1216",
+      "meanAbsShap": 0.143082,
+      "positiveImpact": 0.0382,
+      "negativeImpact": -0.1049
+    },
+    {
+      "feature": "F1246",
+      "meanAbsShap": 0.135328,
+      "positiveImpact": 0.0064,
+      "negativeImpact": -0.1289
+    },
+    {
+      "feature": "F3526",
+      "meanAbsShap": 0.132894,
+      "positiveImpact": 0.0035,
+      "negativeImpact": -0.1294
+    },
+    {
+      "feature": "F114",
+      "meanAbsShap": 0.129493,
+      "positiveImpact": 0.0229,
+      "negativeImpact": -0.1066
+    },
+    {
+      "feature": "F1211",
+      "meanAbsShap": 0.116324,
+      "positiveImpact": 0.003,
+      "negativeImpact": -0.1133
+    },
+    {
+      "feature": "F2387",
+      "meanAbsShap": 0.103929,
+      "positiveImpact": 0.0245,
+      "negativeImpact": -0.0794
+    },
+    {
+      "feature": "F1492",
+      "meanAbsShap": 0.090619,
+      "positiveImpact": 0.0622,
+      "negativeImpact": -0.0284
+    }
+  ],
+  "modelName": "XGBoost",
+  "sampleSize": 200
+}

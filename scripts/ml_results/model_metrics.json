@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "modelName": "Logistic Regression",
+      "f1": 0.2462,
+      "prAuc": 0.6575,
+      "accuracy": 0.9461,
+      "precision": 0.1404,
+      "recall": 1.0,
+      "rocAuc": 0.996,
+      "isBest": false
+    },
+    {
+      "modelName": "Gradient Boosting",
+      "f1": 0.7857,
+      "prAuc": 0.9058,
+      "accuracy": 0.9967,
+      "precision": 0.9167,
+      "recall": 0.6875,
+      "rocAuc": 0.9982,
+      "isBest": false
+    },
+    {
+      "modelName": "XGBoost",
+      "f1": 0.8387,
+      "prAuc": 0.886,
+      "accuracy": 0.9972,
+      "precision": 0.8667,
+      "recall": 0.8125,
+      "rocAuc": 0.9961,
+      "isBest": true
+    }
+  ],
+  "bestModel": "XGBoost",
+  "selectionCriteria": "F1 * 0.5 + PR-AUC * 0.5",
+  "trainSize": 7265,
+  "testSize": 1817
+}

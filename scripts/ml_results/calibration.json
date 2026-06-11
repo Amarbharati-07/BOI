@@ -1,0 +1,80 @@
+{
+  "uncalibrated": [
+    {
+      "meanPredicted": 0.001981937994979704,
+      "fractionPositive": 0.0011235955056179776
+    },
+    {
+      "meanPredicted": 0.1250991312166055,
+      "fractionPositive": 0.0
+    },
+    {
+      "meanPredicted": 0.2346696898341179,
+      "fractionPositive": 0.0
+    },
+    {
+      "meanPredicted": 0.3183097342650096,
+      "fractionPositive": 0.0
+    },
+    {
+      "meanPredicted": 0.4630948801835378,
+      "fractionPositive": 0.3333333333333333
+    },
+    {
+      "meanPredicted": 0.6106881499290466,
+      "fractionPositive": 1.0
+    },
+    {
+      "meanPredicted": 0.7071372270584106,
+      "fractionPositive": 0.0
+    },
+    {
+      "meanPredicted": 0.8339566787083944,
+      "fractionPositive": 0.6666666666666666
+    },
+    {
+      "meanPredicted": 0.9863132953643798,
+      "fractionPositive": 1.0
+    }
+  ],
+  "calibrated": [
+    {
+      "meanPredicted": 0.001981937994979704,
+      "fractionPositive": 0.0011235955056179776
+    },
+    {
+      "meanPredicted": 0.1250991312166055,
+      "fractionPositive": 0.0
+    },
+    {
+      "meanPredicted": 0.2346696898341179,
+      "fractionPositive": 0.0
+    },
+    {
+      "meanPredicted": 0.3183097342650096,
+      "fractionPositive": 0.0
+    },
+    {
+      "meanPredicted": 0.4630948801835378,
+      "fractionPositive": 0.3333333333333333
+    },
+    {
+      "meanPredicted": 0.6106881499290466,
+      "fractionPositive": 1.0
+    },
+    {
+      "meanPredicted": 0.7071372270584106,
+      "fractionPositive": 0.0
+    },
+    {
+      "meanPredicted": 0.8339566787083944,
+      "fractionPositive": 0.6666666666666666
+    },
+    {
+      "meanPredicted": 0.9863132953643798,
+      "fractionPositive": 1.0
+    }
+  ],
+  "modelName": "XGBoost",
+  "calibrationMethod": "none"
+}

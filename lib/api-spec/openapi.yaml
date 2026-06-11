@@ -3,13 +3,17 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Mule Account Classification System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: ml
+    description: Machine learning model operations
+  - name: dashboard
+    description: Dashboard overview operations
 paths:
   /healthz:
     get:
@@ -24,6 +28,184 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /ml/status:
+    get:
+      operationId: getMlStatus
+      tags: [ml]
+      summary: Get ML pipeline status
+      description: Returns current status of ML pipeline training
+      responses:
+        "200":
+          description: ML status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MlStatus"
+
+  /ml/metrics:
+    get:
+      operationId: getModelMetrics
+      tags: [ml]
+      summary: Get model comparison metrics
+      description: Returns F1, PR-AUC, accuracy, precision, recall for all models
+      responses:
+        "200":
+          description: Model metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelMetricsResponse"
+
+  /ml/feature-importance:
+    get:
+      operationId: getFeatureImportance
+      tags: [ml]
+      summary: Get feature importance from best model
+      description: Returns top 30 feature importances from the selected best model
+      responses:
+        "200":
+          description: Feature importance data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeatureImportanceResponse"
+
+  /ml/shap:
+    get:
+      operationId: getShapValues
+      tags: [ml]
+      summary: Get SHAP explainability values
+      description: Returns SHAP summary statistics and top contributing features
+      responses:
+        "200":
+          description: SHAP values
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShapResponse"
+
+  /ml/risk-distribution:
+    get:
+      operationId: getRiskDistribution
+      tags: [ml]
+      summary: Get risk score distribution
+      description: Returns distribution of risk scores (0-100) across all samples
+      responses:
+        "200":
+          description: Risk distribution
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskDistributionResponse"
+
+  /ml/predictions:
+    get:
+      operationId: getPredictions
+      tags: [ml]
+      summary: Get paginated predictions
+      description: Returns predictions with risk scores, probabilities and true labels
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: riskLevel
+          in: query
+          schema:
+            type: string
+            enum: [low, medium, high, all]
+            default: all
+      responses:
+        "200":
+          description: Predictions list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionsResponse"
+
+  /ml/predict:
+    post:
+      operationId: predictSingle
+      tags: [ml]
+      summary: Predict single account risk
+      description: Run prediction on a set of feature values
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictInput"
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionResult"
+
+  /ml/calibration:
+    get:
+      operationId: getCalibrationCurve
+      tags: [ml]
+      summary: Get calibration curve data
+      description: Returns reliability diagram data for probability calibration
+      responses:
+        "200":
+          description: Calibration curve
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalibrationResponse"
+
+  /ml/confusion-matrix:
+    get:
+      operationId: getConfusionMatrix
+      tags: [ml]
+      summary: Get confusion matrix
+      description: Returns confusion matrix for the best model
+      responses:
+        "200":
+          description: Confusion matrix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfusionMatrixResponse"
+
+  /ml/pr-curve:
+    get:
+      operationId: getPrCurve
+      tags: [ml]
+      summary: Get Precision-Recall curve data
+      description: Returns PR curve points for all models
+      responses:
+        "200":
+          description: PR curve data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrCurveResponse"
+
+  /dashboard/overview:
+    get:
+      operationId: getDashboardOverview
+      tags: [dashboard]
+      summary: Get dashboard overview stats
+      description: Returns high-level summary statistics for the dashboard
+      responses:
+        "200":
+          description: Overview stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardOverview"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +216,419 @@ components:
       required:
         - status
 
+    MlStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [not_started, running, completed, error]
+        message:
+          type: string
+        progress:
+          type: number
+        lastUpdated:
+          type: ["string", "null"]
+        bestModel:
+          type: ["string", "null"]
+        datasetRows:
+          type: ["integer", "null"]
+        datasetFeatures:
+          type: ["integer", "null"]
+      required:
+        - status
+        - message
+        - progress
+
+    ModelMetric:
+      type: object
+      properties:
+        modelName:
+          type: string
+        f1:
+          type: number
+        prAuc:
+          type: number
+        accuracy:
+          type: number
+        precision:
+          type: number
+        recall:
+          type: number
+        rocAuc:
+          type: number
+        isBest:
+          type: boolean
+      required:
+        - modelName
+        - f1
+        - prAuc
+        - accuracy
+        - precision
+        - recall
+        - rocAuc
+        - isBest
+
+    ModelMetricsResponse:
+      type: object
+      properties:
+        models:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelMetric"
+        bestModel:
+          type: string
+        selectionCriteria:
+          type: string
+        trainSize:
+          type: integer
+        testSize:
+          type: integer
+      required:
+        - models
+        - bestModel
+        - selectionCriteria
+        - trainSize
+        - testSize
+
+    FeatureImportanceItem:
+      type: object
+      properties:
+        feature:
+          type: string
+        importance:
+          type: number
+        rank:
+          type: integer
+      required:
+        - feature
+        - importance
+        - rank
+
+    FeatureImportanceResponse:
+      type: object
+      properties:
+        features:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeatureImportanceItem"
+        modelName:
+          type: string
+        totalFeatures:
+          type: integer
+        selectedFeatures:
+          type: integer
+      required:
+        - features
+        - modelName
+        - totalFeatures
+        - selectedFeatures
+
+    ShapFeature:
+      type: object
+      properties:
+        feature:
+          type: string
+        meanAbsShap:
+          type: number
+        positiveImpact:
+          type: number
+        negativeImpact:
+          type: number
+      required:
+        - feature
+        - meanAbsShap
+        - positiveImpact
+        - negativeImpact
+
+    ShapResponse:
+      type: object
+      properties:
+        topFeatures:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShapFeature"
+        modelName:
+          type: string
+        sampleSize:
+          type: integer
+      required:
+        - topFeatures
+        - modelName
+        - sampleSize
+
+    RiskBucket:
+      type: object
+      properties:
+        bucket:
+          type: string
+        count:
+          type: integer
+        percentage:
+          type: number
+        avgRiskScore:
+          type: number
+        truePositiveRate:
+          type: number
+      required:
+        - bucket
+        - count
+        - percentage
+        - avgRiskScore
+        - truePositiveRate
+
+    RiskDistributionResponse:
+      type: object
+      properties:
+        buckets:
+          type: array
+          items:
+            $ref: "#/components/schemas/RiskBucket"
+        histogram:
+          type: array
+          items:
+            type: object
+            properties:
+              range:
+                type: string
+              count:
+                type: integer
+            required:
+              - range
+              - count
+        totalAccounts:
+          type: integer
+        highRiskCount:
+          type: integer
+        mediumRiskCount:
+          type: integer
+        lowRiskCount:
+          type: integer
+      required:
+        - buckets
+        - histogram
+        - totalAccounts
+        - highRiskCount
+        - mediumRiskCount
+        - lowRiskCount
+
+    Prediction:
+      type: object
+      properties:
+        id:
+          type: integer
+        riskScore:
+          type: number
+        probability:
+          type: number
+        predictedLabel:
+          type: integer
+        trueLabel:
+          type: ["integer", "null"]
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        isCorrect:
+          type: ["boolean", "null"]
+      required:
+        - id
+        - riskScore
+        - probability
+        - predictedLabel
+        - riskLevel
+
+    PredictionsResponse:
+      type: object
+      properties:
+        predictions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Prediction"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        totalPages:
+          type: integer
+      required:
+        - predictions
+        - total
+        - page
+        - limit
+        - totalPages
+
+    PredictInput:
+      type: object
+      properties:
+        features:
+          type: object
+          description: Key-value pairs of feature names to values
+      required:
+        - features
+
+    PredictionResult:
+      type: object
+      properties:
+        riskScore:
+          type: number
+        probability:
+          type: number
+        predictedLabel:
+          type: integer
+        riskLevel:
+          type: string
+        topFactors:
+          type: array
+          items:
+            type: object
+            properties:
+              feature:
+                type: string
+              impact:
+                type: number
+            required:
+              - feature
+              - impact
+      required:
+        - riskScore
+        - probability
+        - predictedLabel
+        - riskLevel
+        - topFactors
+
+    CalibrationPoint:
+      type: object
+      properties:
+        meanPredicted:
+          type: number
+        fractionPositive:
+          type: number
+      required:
+        - meanPredicted
+        - fractionPositive
+
+    CalibrationResponse:
+      type: object
+      properties:
+        uncalibrated:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalibrationPoint"
+        calibrated:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalibrationPoint"
+        modelName:
+          type: string
+        calibrationMethod:
+          type: string
+      required:
+        - uncalibrated
+        - calibrated
+        - modelName
+        - calibrationMethod
+
+    ConfusionMatrixResponse:
+      type: object
+      properties:
+        trueNegative:
+          type: integer
+        falsePositive:
+          type: integer
+        falseNegative:
+          type: integer
+        truePositive:
+          type: integer
+        modelName:
+          type: string
+      required:
+        - trueNegative
+        - falsePositive
+        - falseNegative
+        - truePositive
+        - modelName
+
+    PrCurvePoint:
+      type: object
+      properties:
+        precision:
+          type: number
+        recall:
+          type: number
+      required:
+        - precision
+        - recall
+
+    ModelPrCurve:
+      type: object
+      properties:
+        modelName:
+          type: string
+        points:
+          type: array
+          items:
+            $ref: "#/components/schemas/PrCurvePoint"
+        auc:
+          type: number
+        isBest:
+          type: boolean
+      required:
+        - modelName
+        - points
+        - auc
+        - isBest
+
+    PrCurveResponse:
+      type: object
+      properties:
+        curves:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelPrCurve"
+      required:
+        - curves
+
+    DashboardOverview:
+      type: object
+      properties:
+        totalAccounts:
+          type: integer
+        highRiskCount:
+          type: integer
+        mediumRiskCount:
+          type: integer
+        lowRiskCount:
+          type: integer
+        bestModelF1:
+          type: number
+        bestModelPrAuc:
+          type: number
+        bestModelName:
+          type: string
+        classImbalanceRatio:
+          type: number
+        totalFeatures:
+          type: integer
+        selectedFeatures:
+          type: integer
+        muleAccountsInDataset:
+          type: integer
+        normalAccountsInDataset:
+          type: integer
+        modelStatus:
+          type: string
+      required:
+        - totalAccounts
+        - highRiskCount
+        - mediumRiskCount
+        - lowRiskCount
+        - bestModelF1
+        - bestModelPrAuc
+        - bestModelName
+        - classImbalanceRatio
+        - totalFeatures
+        - selectedFeatures
+        - muleAccountsInDataset
+        - normalAccountsInDataset
+        - modelStatus

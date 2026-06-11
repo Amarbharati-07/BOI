@@ -1,0 +1,71 @@
+{
+  "buckets": [
+    {
+      "bucket": "Low Risk (0-39)",
+      "count": 1799,
+      "percentage": 99.0,
+      "avgRiskScore": 0.4,
+      "truePositiveRate": 0.001
+    },
+    {
+      "bucket": "Medium Risk (40-69)",
+      "count": 4,
+      "percentage": 0.2,
+      "avgRiskScore": 50.0,
+      "truePositiveRate": 0.5
+    },
+    {
+      "bucket": "High Risk (70-100)",
+      "count": 14,
+      "percentage": 0.8,
+      "avgRiskScore": 93.4,
+      "truePositiveRate": 0.857
+    }
+  ],
+  "histogram": [
+    {
+      "range": "0-10",
+      "count": 1780
+    },
+    {
+      "range": "10-20",
+      "count": 6
+    },
+    {
+      "range": "20-30",
+      "count": 10
+    },
+    {
+      "range": "30-40",
+      "count": 3
+    },
+    {
+      "range": "40-50",
+      "count": 3
+    },
+    {
+      "range": "50-60",
+      "count": 0
+    },
+    {
+      "range": "60-70",
+      "count": 1
+    },
+    {
+      "range": "70-80",
+      "count": 1
+    },
+    {
+      "range": "80-90",
+      "count": 3
+    },
+    {
+      "range": "90-100",
+      "count": 10
+    }
+  ],
+  "totalAccounts": 1817,
+  "highRiskCount": 14,
+  "mediumRiskCount": 4,
+  "lowRiskCount": 1799
+}

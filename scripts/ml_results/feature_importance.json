@@ -1,0 +1,157 @@
+{
+  "features": [
+    {
+      "feature": "F3908",
+      "importance": 0.374962,
+      "rank": 1
+    },
+    {
+      "feature": "F3898",
+      "importance": 0.131983,
+      "rank": 2
+    },
+    {
+      "feature": "F3914",
+      "importance": 0.057808,
+      "rank": 3
+    },
+    {
+      "feature": "F2387",
+      "importance": 0.029302,
+      "rank": 4
+    },
+    {
+      "feature": "F1246",
+      "importance": 0.021485,
+      "rank": 5
+    },
+    {
+      "feature": "F996",
+      "importance": 0.01989,
+      "rank": 6
+    },
+    {
+      "feature": "F160",
+      "importance": 0.019079,
+      "rank": 7
+    },
+    {
+      "feature": "F3750",
+      "importance": 0.016141,
+      "rank": 8
+    },
+    {
+      "feature": "F1968",
+      "importance": 0.015669,
+      "rank": 9
+    },
+    {
+      "feature": "F255",
+      "importance": 0.015539,
+      "rank": 10
+    },
+    {
+      "feature": "F1211",
+      "importance": 0.013951,
+      "rank": 11
+    },
+    {
+      "feature": "F3610",
+      "importance": 0.01363,
+      "rank": 12
+    },
+    {
+      "feature": "F3913",
+      "importance": 0.012494,
+      "rank": 13
+    },
+    {
+      "feature": "F995",
+      "importance": 0.012312,
+      "rank": 14
+    },
+    {
+      "feature": "F3534",
+      "importance": 0.012231,
+      "rank": 15
+    },
+    {
+      "feature": "F1320",
+      "importance": 0.010041,
+      "rank": 16
+    },
+    {
+      "feature": "F2032",
+      "importance": 0.009685,
+      "rank": 17
+    },
+    {
+      "feature": "F1966",
+      "importance": 0.009348,
+      "rank": 18
+    },
+    {
+      "feature": "F3748",
+      "importance": 0.00828,
+      "rank": 19
+    },
+    {
+      "feature": "F3526",
+      "importance": 0.007887,
+      "rank": 20
+    },
+    {
+      "feature": "F1104",
+      "importance": 0.00784,
+      "rank": 21
+    },
+    {
+      "feature": "F267",
+      "importance": 0.007838,
+      "rank": 22
+    },
+    {
+      "feature": "F24",
+      "importance": 0.007696,
+      "rank": 23
+    },
+    {
+      "feature": "F59",
+      "importance": 0.006937,
+      "rank": 24
+    },
+    {
+      "feature": "F3532",
+      "importance": 0.006793,
+      "rank": 25
+    },
+    {
+      "feature": "F1042",
+      "importance": 0.00667,
+      "rank": 26
+    },
+    {
+      "feature": "F2578",
+      "importance": 0.005631,
+      "rank": 27
+    },
+    {
+      "feature": "F270",
+      "importance": 0.005406,
+      "rank": 28
+    },
+    {
+      "feature": "F259",
+      "importance": 0.005202,
+      "rank": 29
+    },
+    {
+      "feature": "F3502",
+      "importance": 0.00491,
+      "rank": 30
+    }
+  ],
+  "modelName": "XGBoost",
+  "totalFeatures": 3923,
+  "selectedFeatures": 150
+}
